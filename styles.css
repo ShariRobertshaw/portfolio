@@ -513,6 +513,10 @@ body {
     background-color: #d47024;
 }
 
+.work-card-jubilee {
+    background-color: #0d1a0f;
+}
+
 .work-item-link:hover .work-card {
     /* Removed transform scaling of container */
     transform: none;
@@ -2454,6 +2458,10 @@ div.case-study-text p {
 }
 
 /* Variable card sizes — Figma ratios */
+.work-gallery--grid .work-item-link--jubilee {
+    flex-basis: min(568px, calc(var(--work-scale) * 568 / 1295));
+}
+
 .work-gallery--grid .work-item-link--muchi {
     flex-basis: min(393px, calc(var(--work-scale) * 393 / 1295));
 }
@@ -2483,6 +2491,10 @@ div.case-study-text p {
     aspect-ratio: 1 / 1.03;
     border-radius: 24px;
     object-fit: cover;
+}
+
+.work-item-link--jubilee .work-image {
+    aspect-ratio: 1 / 1;
 }
 
 .work-item-link--muchi .work-image {
@@ -3233,6 +3245,7 @@ body.theme-light {
         gap: 40px;
     }
 
+    .work-gallery--grid .work-item-link--jubilee,
     .work-gallery--grid .work-item-link--muchi,
     .work-gallery--grid .work-item-link--hypa,
     .work-gallery--grid .work-item-link--gener8,
