@@ -423,7 +423,9 @@ function initTagCursor() {
         const href = item.getAttribute('href');
         let projectTitle = '';
         
-        if (href.includes('muchi')) {
+        if (href.includes('jubilee')) {
+            projectTitle = 'Jubilee Seeds case study';
+        } else if (href.includes('muchi')) {
             projectTitle = 'Muchi case study';
         } else if (href.includes('hypa')) {
             projectTitle = 'Hypa case study';

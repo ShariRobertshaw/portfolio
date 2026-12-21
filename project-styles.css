@@ -1158,3 +1158,326 @@
 .service-tags {
     grid-column: 1 / -1;
 }
+
+/* ===== Jubilee Seeds ===== */
+.jubilee-hero {
+    position: relative;
+    border-radius: 16px;
+    padding: 48px 15% 48px 48px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.jubilee-browser {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fef7f1;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.jubilee-browser-screen {
+    aspect-ratio: 16 / 10;
+}
+
+.jubilee-phone {
+    position: absolute;
+    right: 4%;
+    bottom: 32px;
+    width: 18%;
+    padding: 7px;
+    border-radius: 30px;
+    background: #111;
+    box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.jubilee-phone-screen {
+    aspect-ratio: 9 / 19.5;
+    border-radius: 23px;
+}
+
+/* Shared backdrop: blurred Jubilee flower photo under a deep green overlay */
+.jubilee-hero,
+.jubilee-frame-mat,
+.jubilee-mobiles {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0d1a0f;
+}
+
+.jubilee-hero::before,
+.jubilee-frame-mat::before,
+.jubilee-mobiles::before {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    background: url("images/jubilee/jubilee-bloom.webp") var(--bloom-position, center) / cover no-repeat;
+    filter: blur(32px) saturate(1.15);
+    z-index: -2;
+}
+
+.jubilee-hero::after,
+.jubilee-frame-mat::after,
+.jubilee-mobiles::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(120% 90% at 70% 20%, rgba(13, 30, 16, 0.42), rgba(8, 19, 10, 0.78)),
+        rgba(10, 24, 12, 0.3);
+    z-index: -1;
+}
+
+.jubilee-frame:nth-child(2) .jubilee-frame-mat { --bloom-position: 20% 30%; }
+.jubilee-frame:nth-child(3) .jubilee-frame-mat { --bloom-position: 80% 60%; }
+.jubilee-frame:nth-child(4) .jubilee-frame-mat { --bloom-position: 40% 90%; }
+.jubilee-mobiles { --bloom-position: 70% 40%; }
+
+/* Full-page screenshot that scrolls inside its frame */
+.scroll-shot {
+    position: relative;
+    overflow: hidden;
+    background: #fef7f1;
+}
+
+.case-study-hero-media .scroll-shot .scroll-shot-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    will-change: transform;
+}
+
+.scroll-shot.is-ready .scroll-shot-image {
+    animation: scroll-shot var(--scroll-duration, 30s) ease-in-out infinite;
+}
+
+.scroll-shot:hover .scroll-shot-image {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-shot {
+    0%, 6% { transform: translateY(0); }
+    44%, 56% { transform: translateY(calc(-1 * var(--scroll-distance, 0px))); }
+    94%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-shot.is-ready .scroll-shot-image {
+        animation: none;
+    }
+
+    .scroll-shot {
+        overflow-y: auto;
+    }
+}
+
+/* Homepage highlights: one consistent matted frame per section */
+.jubilee-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding: 24px 0 48px;
+}
+
+.jubilee-frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.jubilee-frame-mat {
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    padding: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.jubilee-frame-mat img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.jubilee-frame figcaption {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+/* Palette */
+.jubilee-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    max-width: 876px;
+}
+
+.jubilee-swatch {
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    background: var(--swatch);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    color: #fbfcf4;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.jubilee-swatch--light {
+    color: #450002;
+}
+
+.jubilee-swatch span {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Type */
+.jubilee-type {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8px;
+    max-width: 876px;
+    margin-top: 8px;
+}
+
+.jubilee-type-card {
+    border-radius: 12px;
+    padding: 28px;
+    background: #FEF7F1;
+    color: #002323;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.jubilee-type-card:last-child {
+    background: #FBE3D1;
+}
+
+.jubilee-type-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6a1618;
+    margin: 0;
+}
+
+.jubilee-type-display {
+    font-family: 'Faculty Glyphic', Georgia, serif;
+    font-size: 44px;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.jubilee-type-body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Mobile trio */
+.jubilee-mobiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4%;
+    padding: 56px 8%;
+    margin: 48px 0;
+    border-radius: 16px;
+}
+
+.jubilee-mobile-frame {
+    padding: 6px;
+    border-radius: 28px;
+    background: #111;
+    box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.jubilee-mobile-frame:nth-child(2) {
+    transform: translateY(-24px);
+}
+
+.jubilee-mobile-frame img {
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    object-fit: cover;
+    display: block;
+    border-radius: 22px;
+}
+
+@media (max-width: 768px) {
+    .jubilee-hero {
+        padding: 20px 20px 56px;
+    }
+
+    .jubilee-browser {
+        border-radius: 8px;
+    }
+
+    .jubilee-phone {
+        width: 28%;
+        right: 16px;
+        bottom: 16px;
+        padding: 4px;
+        border-radius: 18px;
+    }
+
+    .jubilee-phone-screen {
+        border-radius: 14px;
+    }
+
+    .jubilee-highlights {
+        gap: 48px;
+    }
+
+    .jubilee-frame-mat {
+        border-radius: 12px;
+        padding: 5%;
+    }
+
+    .jubilee-frame-mat img {
+        border-radius: 4px;
+    }
+
+
+    .jubilee-swatches {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .jubilee-type {
+        grid-template-columns: 1fr;
+    }
+
+    .jubilee-type-display {
+        font-size: 34px;
+    }
+
+    .jubilee-mobiles {
+        padding: 32px 6%;
+        margin: 32px 0;
+        gap: 3%;
+    }
+
+    .jubilee-mobile-frame {
+        padding: 3px;
+        border-radius: 14px;
+    }
+
+    .jubilee-mobile-frame img {
+        border-radius: 11px;
+    }
+}
